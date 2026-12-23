@@ -4,7 +4,7 @@
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sabor Criollo | Restaurante en Caracas</title>
+  <title>Sabor Criollo | Restaurante venezolano en Caracas</title>
   <meta name="description" content="Restaurante de comida criolla en Caracas. Almuerzos ejecutivos, parrilla y delivery. Reserva por WhatsApp.">
   <meta property="og:title" content="Sabor Criollo — Demo de OBDesign">
   <meta property="og:description" content="Web profesional en 48h. Haz clic para ver la demo.">
@@ -12,58 +12,173 @@
   <meta property="og:url" content="https://demo-restaurante.orlandesing.workers.dev">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@700&family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: { fontFamily: { sans: ['Inter','sans-serif'], display: ['Space Grotesk','sans-serif'], mono: ['JetBrains Mono','monospace'] } } }
+    }
+  </script>
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
   <style>
+    body { font-family: 'Inter', sans-serif; }
     .wa-float { position: fixed; bottom: 24px; right: 24px; z-index: 50; width: 60px; height: 60px; border-radius: 50%; background: #25D366; display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 24px rgba(37,211,102,0.4); transition: transform 0.2s; }
     .wa-float:hover { transform: scale(1.1); }
     .wa-float svg { width: 32px; height: 32px; fill: white; }
+    .card-lift { transition: transform 0.3s, box-shadow 0.3s; }
+    .card-lift:hover { transform: translateY(-6px); box-shadow: 0 20px 40px rgba(0,0,0,0.15); }
+    .glass { background: rgba(255,255,255,0.08); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.15); }
   </style>
 </head>
-<body class="bg-amber-50 text-slate-800 font-sans">
+<body class="bg-white text-slate-800">
 
-  <header class="sticky top-0 bg-white/90 backdrop-blur border-b border-amber-100 z-50">
+  <header class="sticky top-0 bg-white/85 backdrop-blur border-b border-amber-100 z-50">
     <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
-      <span class="font-extrabold text-xl text-amber-700">🍲 Sabor Criollo</span>
-      <a href="https://wa.me/584123211098?text=Hola,%20quiero%20reservar%20una%20mesa"
-         class="bg-amber-600 hover:bg-amber-700 text-white px-4 py-2 rounded-lg text-sm font-semibold transition">Reservar mesa</a>
+      <div class="flex items-center gap-2">
+        <div class="w-9 h-9 rounded-xl bg-amber-500 text-white flex items-center justify-center text-xl">🍲</div>
+        <div>
+          <p class="font-display font-extrabold text-amber-800 leading-none">Sabor Criollo</p>
+          <p class="text-[10px] text-slate-500 font-mono tracking-widest">COCINA VENEZOLANA · CARACAS</p>
+        </div>
+      </div>
+      <div class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600">
+        <a href="#menu" class="hover:text-amber-600 transition">Menú</a>
+        <a href="#nosotros" class="hover:text-amber-600 transition">Nosotros</a>
+        <a href="#reservas" class="hover:text-amber-600 transition">Reservas</a>
+      </div>
+      <a href="https://wa.me/584123211098?text=Hola,%20quiero%20reservar%20una%20mesa" class="bg-amber-600 hover:bg-amber-700 text-white px-4 py-2 rounded-lg text-sm font-bold transition shadow-md shadow-amber-500/20">Reservar mesa</a>
     </div>
   </header>
-  
-  <section class="relative min-h-[80vh] flex items-center justify-center text-center">
-    <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1600&q=80"
-         alt="Comida criolla" class="absolute inset-0 w-full h-full object-cover">
-    <div class="absolute inset-0 bg-black/60"></div>
+
+  <!-- HERO FULL-SCREEN -->
+  <section class="relative min-h-[85vh] flex items-center justify-center text-center">
+    <img src="https://images.pexels.com/photos/262978/pexels-photo-262978.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="Restaurante" class="absolute inset-0 w-full h-full object-cover">
+    <div class="absolute inset-0 bg-gradient-to-b from-black/70 via-black/60 to-black/85"></div>
     <div class="relative z-10 px-4 max-w-3xl">
-      <span class="inline-block bg-amber-500 text-white text-xs font-semibold px-3 py-1 rounded-full mb-4">Comida criolla auténtica</span>
-      <h1 class="text-4xl md:text-6xl font-extrabold leading-tight text-white">El sabor de casa, servido en tu mesa</h1>
-      <p class="mt-4 text-amber-100 text-lg">Almuerzos ejecutivos, parrilla y platos típicos venezolanos.</p>
+      <div class="inline-flex items-center gap-2 glass text-amber-200 text-xs font-semibold px-3 py-1.5 rounded-full mb-5">
+        <span>🇻🇪</span> Comida criolla auténtica
+      </div>
+      <h1 class="font-display text-4xl md:text-6xl font-extrabold leading-tight text-white">
+        El sabor de casa, <span class="text-amber-400">servido en tu mesa</span>
+      </h1>
+      <p class="mt-5 text-amber-100 text-lg max-w-xl mx-auto">
+        Almuerzos ejecutivos, parrilla y platos típicos venezolanos. Pide delivery o reserva tu mesa hoy.
+      </p>
       <div class="mt-8 flex flex-wrap justify-center gap-3">
-        <a href="https://wa.me/584123211098?text=Hola,%20quiero%20hacer%20un%20pedido"
-           class="bg-amber-500 hover:bg-amber-600 text-white px-6 py-3 rounded-xl font-semibold shadow-lg transition">Pedir por WhatsApp</a>
-        <a href="#menu" class="px-6 py-3 rounded-xl font-semibold border-2 border-white text-white hover:bg-white hover:text-amber-900 transition">Ver menú</a>
+        <a href="https://wa.me/584123211098?text=Hola,%20quiero%20hacer%20un%20pedido" class="bg-amber-500 hover:bg-amber-400 text-slate-900 px-7 py-3.5 rounded-xl font-bold shadow-lg shadow-amber-500/30 transition">Pedir por WhatsApp</a>
+        <a href="#menu" class="px-7 py-3.5 rounded-xl font-semibold border-2 border-white text-white hover:bg-white hover:text-amber-900 transition">Ver menú</a>
+      </div>
+      <div class="mt-12 flex flex-wrap justify-center gap-x-8 gap-y-2 text-amber-100 text-sm">
+        <span>⭐ 4.9 en Google</span>
+        <span>🚚 Delivery 30 min</span>
+        <span>🕒 Abierto hoy 11am - 10pm</span>
       </div>
     </div>
   </section>
 
-  <section id="menu" class="max-w-6xl mx-auto px-4 py-16">
-    <h2 class="text-3xl font-bold text-center">Nuestro menú</h2>
-    <div class="mt-10 grid md:grid-cols-3 gap-6">
-      <div class="bg-white p-6 rounded-2xl shadow-sm"><h3 class="font-bold text-lg">Pabellón criollo</h3><p class="text-sm text-slate-600 mt-2">Caraotas, arroz, carne mechada y tajadas.</p><p class="mt-3 font-bold text-amber-700">$8</p></div>
-      <div class="bg-white p-6 rounded-2xl shadow-sm"><h3 class="font-bold text-lg">Parrilla mixta</h3><p class="text-sm text-slate-600 mt-2">Chuleta, chorizo, pollo y guarniciones.</p><p class="mt-3 font-bold text-amber-700">$14</p></div>
-      <div class="bg-white p-6 rounded-2xl shadow-sm"><h3 class="font-bold text-lg">Almuerzo ejecutivo</h3><p class="text-sm text-slate-600 mt-2">Sopa, plato principal y bebida.</p><p class="mt-3 font-bold text-amber-700">$7</p></div>
+  <!-- MENU -->
+  <section id="menu" class="max-w-6xl mx-auto px-4 py-20">
+    <div class="text-center" data-aos="fade-up">
+      <span class="text-amber-600 font-mono text-xs tracking-widest">// NUESTRO MENÚ</span>
+      <h2 class="font-display text-3xl md:text-4xl font-bold mt-2">Los favoritos de la casa</h2>
+      <p class="text-slate-600 mt-2">Preparados con recetas auténticas y cariño criollo</p>
+    </div>
+    <div class="mt-12 grid md:grid-cols-3 gap-6">
+      <div class="bg-white rounded-2xl shadow-sm border border-amber-100 overflow-hidden card-lift" data-aos="fade-up">
+        <img src="https://images.pexels.com/photos/2102623/pexels-photo-2102623.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Pabellón criollo" class="w-full h-44 object-cover">
+        <div class="p-5">
+          <div class="flex items-start justify-between">
+            <h3 class="font-display font-bold text-lg">Pabellón criollo</h3>
+            <span class="font-bold text-amber-700">$8</span>
+          </div>
+          <p class="text-sm text-slate-600 mt-2">Caraotas, arroz, carne mechada y tajadas.</p>
+          <span class="inline-block mt-3 text-[10px] bg-amber-100 text-amber-700 font-bold px-2 py-0.5 rounded-full">FAVORITO</span>
+        </div>
+      </div>
+      <div class="bg-white rounded-2xl shadow-sm border border-amber-100 overflow-hidden card-lift" data-aos="fade-up" data-aos-delay="50">
+        <img src="https://images.pexels.com/photos/1105325/pexels-photo-1105325.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Parrilla mixta" class="w-full h-44 object-cover">
+        <div class="p-5">
+          <div class="flex items-start justify-between">
+            <h3 class="font-display font-bold text-lg">Parrilla mixta</h3>
+            <span class="font-bold text-amber-700">$14</span>
+          </div>
+          <p class="text-sm text-slate-600 mt-2">Chuleta, chorizo, pollo y guarniciones.</p>
+          <span class="inline-block mt-3 text-[10px] bg-amber-100 text-amber-700 font-bold px-2 py-0.5 rounded-full">PARA 2</span>
+        </div>
+      </div>
+      <div class="bg-white rounded-2xl shadow-sm border border-amber-100 overflow-hidden card-lift" data-aos="fade-up" data-aos-delay="100">
+        <img src="https://images.pexels.com/photos/1640777/pexels-photo-1640777.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Almuerzo ejecutivo" class="w-full h-44 object-cover">
+        <div class="p-5">
+          <div class="flex items-start justify-between">
+            <h3 class="font-display font-bold text-lg">Almuerzo ejecutivo</h3>
+            <span class="font-bold text-amber-700">$7</span>
+          </div>
+          <p class="text-sm text-slate-600 mt-2">Sopa, plato principal y bebida.</p>
+          <span class="inline-block mt-3 text-[10px] bg-amber-100 text-amber-700 font-bold px-2 py-0.5 rounded-full">LUN-VIE</span>
+        </div>
+      </div>
     </div>
   </section>
 
-  <section class="max-w-3xl mx-auto px-4 py-16">
-    <h2 class="text-3xl font-bold text-center">Reserva tu mesa</h2>
-    <form action="https://formspree.io/f/xrpkydrp" method="POST" class="mt-8 grid gap-4 bg-white p-6 rounded-2xl shadow-sm">
+  <!-- NOSOTROS -->
+  <section id="nosotros" class="bg-amber-50 py-20">
+    <div class="max-w-6xl mx-auto px-4 grid md:grid-cols-2 gap-10 items-center">
+      <div class="rounded-3xl overflow-hidden shadow-2xl" data-aos="fade-right">
+        <img src="https://images.pexels.com/photos/1267320/pexels-photo-1267320.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Cocina criolla" class="w-full h-80 object-cover">
+      </div>
+      <div data-aos="fade-left">
+        <span class="text-amber-600 font-mono text-xs tracking-widest">// NUESTRA HISTORIA</span>
+        <h2 class="font-display text-3xl md:text-4xl font-bold mt-2">Recetas de familia, servidas con orgullo</h2>
+        <p class="text-slate-600 mt-4">Desde 2010 llevando lo mejor de la cocina venezolana a tu mesa. Cada plato está hecho con ingredientes frescos y el sazón de la abuela.</p>
+        <div class="mt-8 grid grid-cols-3 gap-4 text-center">
+          <div>
+            <p class="font-display text-3xl font-extrabold text-amber-600">+15</p>
+            <p class="text-xs text-slate-500 mt-1">años sirviendo</p>
+          </div>
+          <div>
+            <p class="font-display text-3xl font-extrabold text-amber-600">+50K</p>
+            <p class="text-xs text-slate-500 mt-1">platos servidos</p>
+          </div>
+          <div>
+            <p class="font-display text-3xl font-extrabold text-amber-600">4.9★</p>
+            <p class="text-xs text-slate-500 mt-1">en Google</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIO -->
+  <section class="bg-amber-950 text-white py-16 px-4">
+    <div class="max-w-3xl mx-auto text-center" data-aos="fade-up">
+      <p class="text-5xl">"</p>
+      <p class="text-xl md:text-2xl font-display font-medium mt-2">
+        El pabellón criollo más rico que he probado en Caracas. Y el delivery llegó calientico en 25 minutos. ¡Volveré siempre!
+      </p>
+      <div class="mt-6 flex items-center justify-center gap-3">
+        <div class="w-10 h-10 rounded-full bg-amber-500 text-white flex items-center justify-center font-bold">L</div>
+        <div class="text-left">
+          <p class="font-bold text-sm">Luis A.</p>
+          <p class="text-amber-300 text-xs">Cliente desde 2022</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESERVA -->
+  <section id="reservas" class="max-w-3xl mx-auto px-4 py-20">
+    <div class="text-center" data-aos="fade-up">
+      <span class="text-amber-600 font-mono text-xs tracking-widest">// RESERVAS</span>
+      <h2 class="font-display text-3xl md:text-4xl font-bold mt-2">Reserva tu mesa</h2>
+      <p class="text-slate-600 mt-2">Te confirmamos por WhatsApp en minutos</p>
+    </div>
+    <form action="https://formspree.io/f/xrpkydrp" method="POST" class="mt-8 grid gap-4 bg-amber-50 p-6 rounded-2xl border border-amber-100" data-aos="fade-up">
       <input type="hidden" name="_subject" value="Lead desde DEMO Restaurante">
-      <input type="text" name="nombre" placeholder="Tu nombre" required class="w-full p-3 rounded-lg border border-amber-200">
-      <input type="tel" name="telefono" placeholder="Tu teléfono" required class="w-full p-3 rounded-lg border border-amber-200">
-      <input type="date" name="fecha" class="w-full p-3 rounded-lg border border-amber-200">
-      <textarea name="mensaje" rows="3" placeholder="Número de personas, ocasión especial..." class="w-full p-3 rounded-lg border border-amber-200"></textarea>
-      <button type="submit" class="bg-amber-600 hover:bg-amber-700 text-white px-6 py-3 rounded-xl font-semibold transition">Solicitar reserva</button>
+      <input type="text" name="nombre" placeholder="Tu nombre" required class="w-full p-3 rounded-lg border border-amber-200 focus:outline-none focus:ring-2 focus:ring-amber-400">
+      <input type="tel" name="telefono" placeholder="Tu teléfono" required class="w-full p-3 rounded-lg border border-amber-200 focus:outline-none focus:ring-2 focus:ring-amber-400">
+      <input type="date" name="fecha" class="w-full p-3 rounded-lg border border-amber-200 focus:outline-none focus:ring-2 focus:ring-amber-400">
+      <textarea name="mensaje" rows="3" placeholder="Número de personas, ocasión especial..." class="w-full p-3 rounded-lg border border-amber-200 focus:outline-none focus:ring-2 focus:ring-amber-400"></textarea>
+      <button type="submit" class="bg-amber-600 hover:bg-amber-700 text-white px-6 py-3 rounded-xl font-bold transition">Solicitar reserva</button>
     </form>
   </section>
 
@@ -72,12 +187,14 @@
       <svg width="65" height="22" viewBox="0 0 160 60" xmlns="http://www.w3.org/2000/svg"><text x="0" y="40" font-family="'JetBrains Mono', monospace" font-weight="700" font-size="30" fill="#84cc16">&lt;OB/&gt;</text></svg>
       <span>Design · Demo creada por <strong>OBDesign</strong></span>
     </p>
-    <p class="mt-1">¿Quieres una web así? <a href="https://wa.me/584123211098" class="underline">Escríbeme</a></p>
+    <p class="mt-1">¿Quieres una web así para tu restaurante? <a href="https://wa.me/584123211098" class="text-amber-300 underline">Escríbeme</a></p>
   </footer>
 
   <a href="https://wa.me/584123211098?text=Hola%20OBDesign,%20quiero%20una%20web%20como%20esta" target="_blank" class="wa-float" aria-label="WhatsApp">
     <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.347-.347.52-.52.174-.174.232-.297.348-.495.116-.198.058-.372-.03-.521-.086-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
   </a>
 
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>AOS.init({ duration: 700, once: true, offset: 80 });</script>
 </body>
 </html>
